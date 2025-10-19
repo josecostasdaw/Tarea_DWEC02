@@ -1,0 +1,34 @@
+<!-- ejercicio3.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3: Suma de números</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h3>Ejercicio 3: Suma de números</h3>
+    <form id="form3">
+        <input type="number" id="numero" placeholder="Introduce un número" required min="1">
+        <button type="submit">Calcular suma</button>
+    </form>
+    <div id="resultado3"></div>
+    <script>
+        document.getElementById('form3').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('numero').value;
+            if (isNaN(input) || parseInt(input) < 1) {
+                document.getElementById('resultado3').innerHTML = 'Error: Debes introducir un número válido mayor o igual a 1.';
+                return;
+            }
+            const n = parseInt(input);
+            let suma = 0;
+            for (let i = 1; i <= n; i++) {
+                suma += i;
+            }
+            document.getElementById('resultado3').innerHTML = `La suma de los números del 1 al ${n} es ${suma}.`;
+        });
+    </script>
+</body>
+</html>

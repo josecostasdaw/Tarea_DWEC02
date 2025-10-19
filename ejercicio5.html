@@ -1,0 +1,43 @@
+<!-- ejercicio5.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5: Tablas de multiplicar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h3>Ejercicio 5: Tablas de multiplicar</h3>
+    <form id="form5">
+        <input type="number" id="n" placeholder="Introduce N" required min="1">
+        <button type="submit">Generar tablas</button>
+    </form>
+    <div id="resultado5"></div>
+    <script>
+        document.getElementById('form5').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const n = parseInt(document.getElementById('n').value);
+            if (isNaN(n) || n < 1) {
+                document.getElementById('resultado5').innerHTML = 'Error: Introduce un número válido mayor o igual a 1.';
+                return;
+            }
+            const container = document.getElementById('resultado5');
+            container.innerHTML = ''; // Limpiar previo
+            for (let i = 1; i <= n; i++) {
+                const tablaDiv = document.createElement('div');
+                tablaDiv.classList.add('tabla');
+                const h4 = document.createElement('h4');
+                h4.textContent = `Tabla del ${i}`;
+                tablaDiv.appendChild(h4);
+                for (let j = 1; j <= 10; j++) {
+                    const p = document.createElement('p');
+                    p.textContent = `${i} x ${j} = ${i * j}`;
+                    tablaDiv.appendChild(p);
+                }
+                container.appendChild(tablaDiv);
+            }
+        });
+    </script>
+</body>
+</html>

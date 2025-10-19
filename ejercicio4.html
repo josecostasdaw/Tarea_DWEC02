@@ -1,0 +1,43 @@
+<!-- ejercicio4.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 4: Suma acumulada</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h3>Ejercicio 4: Suma acumulada (hasta superar 100)</h3>
+    <div id="inputContainer">
+        <input type="number" id="numero" placeholder="Introduce un número" required>
+        <button id="agregar">Agregar número</button>
+    </div>
+    <div id="resultado4"></div>
+    <script>
+        let suma = 0;
+        let contador = 0;
+        const input = document.getElementById('numero');
+        const button = document.getElementById('agregar');
+        const resultado = document.getElementById('resultado4');
+        const inputContainer = document.getElementById('inputContainer');
+
+        button.addEventListener('click', () => {
+            const valor = parseInt(input.value);
+            if (isNaN(valor)) {
+                resultado.innerHTML = 'Error: Introduce un número válido.';
+                return;
+            }
+            suma += valor;
+            contador++;
+            input.value = ''; // Limpiar input
+            if (suma > 100) {
+                resultado.innerHTML = `Total acumulado: ${suma}. Números introducidos: ${contador}.`;
+                inputContainer.style.display = 'none'; // Ocultar input una vez superado
+            } else {
+                resultado.innerHTML = `Suma actual: ${suma} (introduce más hasta superar 100).`;
+            }
+        });
+    </script>
+</body>
+</html>

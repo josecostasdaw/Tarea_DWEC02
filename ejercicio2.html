@@ -1,0 +1,34 @@
+<!-- ejercicio2.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2: Número menor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h3>Ejercicio 2: Número menor</h3>
+    <form id="form2">
+        <input type="number" id="num1" placeholder="Primer número" required>
+        <input type="number" id="num2" placeholder="Segundo número" required>
+        <input type="number" id="num3" placeholder="Tercer número" required>
+        <button type="submit">Enviar</button>
+    </form>
+    <div id="resultado2"></div>
+    <script>
+        document.getElementById('form2').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const num1 = parseInt(document.getElementById('num1').value);
+            const num2 = parseInt(document.getElementById('num2').value);
+            const num3 = parseInt(document.getElementById('num3').value);
+            if (isNaN(num1) || isNaN(num2) || isNaN(num3)) {
+                document.getElementById('resultado2').innerHTML = 'Error: Introduce números válidos.';
+                return;
+            }
+            const menor = Math.min(num1, num2, num3);
+            document.getElementById('resultado2').innerHTML = `El número menor es ${menor}.`;
+        });
+    </script>
+</body>
+</html>

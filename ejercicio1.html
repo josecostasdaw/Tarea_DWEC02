@@ -1,0 +1,32 @@
+<!-- ejercicio1.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1: Saludo con edad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h3>Ejercicio 1: Saludo con edad</h3>
+    <form id="form1">
+        <input type="text" id="nombre" placeholder="Introduce tu nombre" required>
+        <input type="number" id="edad" placeholder="Introduce tu edad" required min="0">
+        <button type="submit">Enviar</button>
+    </form>
+    <div id="resultado1"></div>
+    <script>
+        document.getElementById('form1').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const edad = parseInt(document.getElementById('edad').value);
+            if (isNaN(edad) || edad < 0) {
+                document.getElementById('resultado1').innerHTML = 'Error: Edad inválida.';
+                return;
+            }
+            const estadoEdad = (edad >= 18) ? 'mayor' : 'menor';
+            document.getElementById('resultado1').innerHTML = `Hola ${nombre}, tienes ${edad} años, eres ${estadoEdad} de edad.`;
+        });
+    </script>
+</body>
+</html>
